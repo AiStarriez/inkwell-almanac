@@ -1,0 +1,40 @@
+name: inkwell_almanac
+description: "A calm daily puzzle page, designed first for e-ink."
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  audioplayers: ^6.8.1
+  device_info_plus: ^13.3.0
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  puzzle_core:
+    path: packages/puzzle_core
+  shared_preferences: ^2.5.6
+  uuid: ^4.7.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  assets:
+    - assets/puzzles/
+    - assets/fonts/UnifrakturMaguntia-OFL.txt
+    - assets/fonts/OldStandardTT-OFL.txt
+  fonts:
+    - family: Masthead
+      fonts:
+        - asset: assets/fonts/UnifrakturMaguntia-Book.ttf
+    - family: Body
+      fonts:
+        - asset: assets/fonts/OldStandardTT-Regular.ttf
+        - asset: assets/fonts/OldStandardTT-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/OldStandardTT-Italic.ttf
+          style: italic
