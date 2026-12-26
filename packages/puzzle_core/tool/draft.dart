@@ -1,5 +1,5 @@
 // Drafting aid for new puzzles: prints candidates for a person to pick from.
-// Run from the repo root: dart run packages/puzzle_core/tool/draft.dart
+// See "Change the puzzles" in README.md for how to run it.
 import 'dart:io';
 import 'dart:math';
 
