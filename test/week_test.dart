@@ -14,7 +14,8 @@ void main() {
       );
       await app.shoot('day${day + 1}_front');
       await app.tap(RegExp('^The Mini Crossword'));
-      for (var clue = 0; clue < 6; clue++) {
+      await app.shoot('day${day + 1}_grid');
+      for (var clue = 0; clue < 10; clue++) {
         app.expectNoCutText();
         await app.tap('Next clue');
       }

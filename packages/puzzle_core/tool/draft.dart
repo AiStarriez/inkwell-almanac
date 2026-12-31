@@ -6,64 +6,9 @@ import 'dart:math';
 import 'package:puzzle_core/puzzle_core.dart';
 
 void main() {
-  crosswords();
   nonograms();
   ladders();
   wordSearches();
-}
-
-const five = '''
-ACORN APPLE APRON ASTER AROMA AMBER ANGEL ARBOR ASHES ALDER ATLAS BACON BAGEL
-BAKER BASIL BATCH BEACH BERRY BIRCH BLOOM BREAD BRICK BROOM BROTH BRUSH BUNNY
-CABIN CANDY CEDAR CHAIR CHESS CHILL CIDER CLOAK CLOCK CLOUD CLOVE COCOA COUCH
-CREAM CRISP CRUMB CRUST DAILY DAISY DOUGH DREAM DENSE EAGLE EARTH EMBER EVENT
-FAIRY FEAST FENCE FERNS FIELD FLAME FLOUR FLUTE FROST FRUIT GLOVE GRAPE GRASS
-HAVEN HAZEL HEART HERBS HERON HONEY HOUSE IVORY JELLY KETTLE KNOLL LEMON LIGHT
-LILAC LINEN LODGE MAPLE MARCH MARSH MELON MERRY MOSSY MOUSE MUSIC NORTH NOVEL
-OCEAN OLIVE ONION OTTER OASIS PANSY PAPER PATIO PEACH PEARL PEONY PETAL PIANO
-PLANT PLATE PORCH POPPY QUIET QUILT RADIO RAISE RAVEN RHYME RIVER ROAST ROBIN
-SALAD SCARF SCENT SCONE SEEDS SHADE SHAWL SHEEP SHELF SKATE SLEEP SLEET SMILE
-SMOKE SNAIL SPICE SPOON STONE STORM STOVE STRAW SUGAR SWEET SYRUP TABLE TEPID
-THYME TOAST TODAY TRAIN TREAT TULIP TWINE UNCLE VISIT WATER WHEAT WINDY WOODS
-WOVEN YEAST TEDDY ENTER ERASE EASEL ELDER EXTRA IDEAL INNER ISSUE NIECE NIGHT
-NURSE OPERA ORDER RELAX RURAL TASTE THREE TOWEL TRACE YIELD YOUNG
-''';
-
-/// 5x5 grids with four blocked squares: three across words crossing three down.
-void crosswords() {
-  final words = five
-      .split(RegExp(r'\s+'))
-      .where((w) => w.length == 5)
-      .toSet()
-      .toList()
-    ..shuffle(Random(7));
-  final used = <String>{};
-  print('CROSSWORDS');
-  var shown = 0;
-  for (final a in words) {
-    if (shown == 24) break;
-    search:
-    for (final b in words) {
-      for (final c in words) {
-        if ({a, b, c}.length < 3 || [a, b, c].any(used.contains)) continue;
-        final downs = [
-          for (final i in [0, 2, 4])
-            words
-                .where((w) =>
-                    w[0] == a[i] &&
-                    w[2] == b[i] &&
-                    w[4] == c[i] &&
-                    !used.contains(w))
-                .firstOrNull
-        ];
-        if (downs.contains(null) || {a, b, c, ...downs}.length < 6) continue;
-        print('  $a $b $c / ${downs.join(' ')}');
-        used.addAll([a, b, c, ...downs.cast<String>()]);
-        shown++;
-        break search;
-      }
-    }
-  }
 }
 
 void nonograms() {

@@ -4,9 +4,9 @@ A calm daily puzzle page, designed first for e-ink readers such as the Boox
 Palma and playable on any Android phone. It has no ads, no countdowns and no
 streaks to lose.
 
-| Front page | Crossword | Nonogram |
-| --- | --- | --- |
-| ![Front page](docs/screens/eink-front.png) | ![Crossword](docs/screens/eink-crossword.png) | ![Nonogram](docs/screens/eink-nonogram.png) |
+| Splash page | Front page | Crossword | Nonogram |
+| --- | --- | --- | --- |
+| ![Splash page](docs/screens/eink-splash.png) | ![Front page](docs/screens/eink-front.png) | ![Crossword](docs/screens/eink-crossword.png) | ![Nonogram](docs/screens/eink-nonogram.png) |
 
 | Word ladder | Word search (Mobile mode) | Unlocked sketch |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ drawing is inked into your almanac.
 
 | Game | Size | How to play |
 | --- | --- | --- |
-| Mini crossword | 5×5, six clues | Tap a square and type. Tap it again to switch direction. |
+| Mini crossword | 5×5, a different grid shape each day | Tap a square and type. Tap it again to switch direction. |
 | Nonogram | 6×6 | Choose Fill or Mark empty, then tap squares. |
 | Word ladder | Four-letter words | Change one letter at a time to reach the goal word. |
 | Word search | 9×9, seven words | Tap a word's first letter, then its last. |
@@ -79,7 +79,8 @@ pictures to `build/shots`.
 | Path | What it holds |
 | --- | --- |
 | `packages/puzzle_core` | Rules and state for the four games. Pure Dart, no Flutter. |
-| `packages/puzzle_core/tool/draft.dart` | Prints candidate puzzles for a person to pick from. |
+| `packages/puzzle_core/tool/draft.dart` | Prints candidate nonograms, ladders and word searches for a person to pick from. |
+| `packages/puzzle_core/tool/draft_crosswords.dart` | The same for crosswords, in seven grid shapes. |
 | `assets/puzzles/week.json` | The bundled days and puzzles. |
 | `assets/puzzles/words4.txt` | Words the word ladder accepts. |
 | `lib/model` | The daily page, attempts, and the look of each display mode. |
@@ -118,10 +119,12 @@ the game:
    dart --packages=packages/puzzle_core/.dart_tool/package_config.json packages/puzzle_core/tool/draft.dart
    ```
 
+   For crosswords, run `draft_crosswords.dart` from the same folder instead.
+
 2. Edit `assets/puzzles/week.json`. Raise a puzzle's `version` when you change it.
 3. Run `dart test` in `packages/puzzle_core`. It fails if a nonogram has more
-   than one solution, a ladder's par isn't the shortest route, or a hidden word
-   appears more than once.
+   than one solution, a ladder's par isn't the shortest route, a hidden word
+   appears more than once, or two crosswords share a grid shape.
 
 The tests expect exactly seven days, each with its own sketch. To add more days,
 add sketches in `lib/ui/sketches.dart` and update that check.
@@ -146,5 +149,5 @@ add sketches in `lib/ui/sketches.dart` and update that check.
 
 ## Fonts
 
-UnifrakturMaguntia and Old Standard TT are used under the SIL Open Font License.
+Manufacturing Consent and Old Standard TT are used under the SIL Open Font License.
 The licence texts are in `assets/fonts`.

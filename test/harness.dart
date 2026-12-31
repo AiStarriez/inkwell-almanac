@@ -12,6 +12,7 @@ import 'package:inkwell_almanac/model/look.dart';
 import 'package:inkwell_almanac/providers.dart';
 import 'package:inkwell_almanac/services/device_adapter.dart';
 import 'package:inkwell_almanac/services/sound.dart';
+import 'package:inkwell_almanac/ui/splash_page.dart';
 import 'package:puzzle_core/puzzle_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -46,7 +47,7 @@ Future<void> loadFonts() async {
     return loader.load();
   }
 
-  await load('Masthead', ['UnifrakturMaguntia-Book.ttf']);
+  await load('Masthead', ['ManufacturingConsent-Regular.ttf']);
   await load('Body', [
     'OldStandardTT-Regular.ttf',
     'OldStandardTT-Bold.ttf',
@@ -91,7 +92,7 @@ class TestApp {
   }
 
   /// Starts the app from scratch, as after being closed.
-  Future<void> launch({String maker = 'ONYX'}) async {
+  Future<void> launch({String maker = 'ONYX', bool skipSplash = true}) async {
     await tester.pumpWidget(
       RepaintBoundary(
         key: _shot,
@@ -109,7 +110,13 @@ class TestApp {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    // Settling here could outlast the splash, which closes itself.
+    await tester.pump();
+    if (skipSplash) {
+      await tester.tap(find.byType(SplashPage));
+      await tester.pumpAndSettle();
+      device.refreshes = 0;
+    }
   }
 
   Finder label(Pattern label) => find.bySemanticsLabel(label);
@@ -138,8 +145,8 @@ class TestApp {
     switch (game) {
       case GameType.crossword:
         final p = CrosswordPuzzle.fromData(puzzle.data);
-        for (final (i, c) in p.openCells.indexed) {
-          if (i > 0) await tap(RegExp(at(c)));
+        for (final c in p.openCells) {
+          await tap(RegExp(at(c)));
           await tap(p.solutionAt(c));
         }
       case GameType.nonogram:

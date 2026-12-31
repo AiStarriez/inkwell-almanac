@@ -5,6 +5,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inkwell_almanac/model/look.dart';
 import 'package:inkwell_almanac/services/sound.dart';
+import 'package:inkwell_almanac/ui/front_page.dart';
+import 'package:inkwell_almanac/ui/splash_page.dart';
 import 'package:puzzle_core/puzzle_core.dart';
 
 import 'harness.dart';
@@ -89,6 +91,41 @@ void main() {
       stored(app, '2026-11-27', GameType.nonogram),
       containsPair('status', 'abandoned'),
     );
+  });
+
+  testWidgets('the splash opens by itself, or at once when tapped', (
+    tester,
+  ) async {
+    final app = await TestApp.start(tester);
+    await app.launch(skipSplash: false);
+    expect(find.byType(SplashPage), findsOneWidget);
+    expect(find.byType(FrontPage), findsNothing);
+    await tester.pump(SplashPage.shownFor);
+    await tester.pumpAndSettle();
+    expect(find.byType(SplashPage), findsNothing);
+    expect(find.byType(FrontPage), findsOneWidget);
+    expect(
+      Navigator.of(tester.element(find.byType(FrontPage))).canPop(),
+      isFalse,
+    );
+  });
+
+  testWidgets('the word ladder says why a word is refused', (tester) async {
+    final app = await TestApp.start(tester);
+    await app.tap(RegExp('^The Word Ladder'));
+    await app.tap('Enter word');
+    expect(find.text('No letter changed'), findsOneWidget);
+    await app.tap('Z');
+    expect(find.text('No letter changed'), findsNothing);
+    await app.tap('Enter word');
+    expect(find.text('“ZOLD” isn’t in our word list'), findsOneWidget);
+    expect(find.text('Not yet'), findsOneWidget);
+    await app.tap(RegExp('^Letter 2,'));
+    await app.tap('X');
+    await app.tap('Enter word');
+    expect(find.text('Too many letters changed'), findsOneWidget);
+    await app.tap(RegExp('^Reset row'));
+    expect(find.text('Next'), findsOneWidget);
   });
 
   testWidgets('one unreadable record does not stop the app', (tester) async {

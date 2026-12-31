@@ -25,12 +25,12 @@ dev_dependencies:
 flutter:
   assets:
     - assets/puzzles/
-    - assets/fonts/UnifrakturMaguntia-OFL.txt
+    - assets/fonts/ManufacturingConsent-OFL.txt
     - assets/fonts/OldStandardTT-OFL.txt
   fonts:
     - family: Masthead
       fonts:
-        - asset: assets/fonts/UnifrakturMaguntia-Book.ttf
+        - asset: assets/fonts/ManufacturingConsent-Regular.ttf
     - family: Body
       fonts:
         - asset: assets/fonts/OldStandardTT-Regular.ttf

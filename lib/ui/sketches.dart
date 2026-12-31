@@ -54,6 +54,23 @@ Path parseStroke(String source) {
 }
 
 final sketches = <String, Sketch>{
+  // The splash page's emblem. No day unlocks it.
+  'inkwell': Sketch('the inkwell', [
+    // Bottle: neck, shoulders, body, label
+    'M 34 50 L 62 50 L 62 56 L 34 56 Z', 'M 37 56 L 37 61', 'M 59 56 L 59 61',
+    'M 37 61 C 26 63 22 67 22 73 L 22 86 Q 22 90 26 90 L 70 90 '
+        'Q 74 90 74 86 L 74 73 C 74 67 70 63 59 61',
+    'M 32 71 L 64 71 L 64 83 L 32 83 Z', 'M 37 75 L 59 75', 'M 41 79 L 55 79',
+    'O 48 50 11 2',
+    // Quill: shaft, vane, barbs
+    'M 47 50 C 52 34 64 18 84 6',
+    'M 54 34 C 50 22 64 8 84 6 C 84 22 74 34 58 38 Z',
+    'M 60 26 L 58 19', 'M 65 20.5 L 64 13', 'M 71 15 L 71 9.5',
+    'M 60 26 L 70 28', 'M 65 20.5 L 76 21.5', 'M 71 15 L 81 15',
+    // Table and a drop of ink
+    'M 6 90 L 22 90', 'M 74 90 L 94 90', 'M 12 95 L 40 95', 'M 52 95 L 82 95',
+    'M 84 78 C 80 83 81 86 84 86 C 87 86 88 83 84 78',
+  ]),
   'gate': Sketch('the cottage gate', [
     // Posts with caps
     'M 16 86 L 16 36 L 26 36 L 26 86', 'M 14 36 L 28 36 L 21 28 Z',

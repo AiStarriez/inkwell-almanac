@@ -16,6 +16,9 @@ class LadderPage extends PuzzlePage {
 }
 
 class _LadderPageState extends PuzzlePageState<LadderPage, LadderGame> {
+  /// Why the last word was refused, until the player changes something.
+  ({String title, String text})? _refused;
+
   @override
   PuzzleTitle get title => PuzzleTitle(
     'The Word Ladder',
@@ -35,6 +38,41 @@ class _LadderPageState extends PuzzlePageState<LadderPage, LadderGame> {
     child: Text('${game.steps} / ${game.puzzle.par}', style: bold(14)),
   );
 
+  @override
+  double get messageHeight => 50;
+
+  /// Refusals are a solid block with a cross: on e-ink there is no colour,
+  /// shake or sound to draw the eye, and small print is easy to miss.
+  @override
+  Widget buildMessage(Look look) {
+    final refused = _refused;
+    if (refused == null) return super.buildMessage(look);
+    return Container(
+      color: look.wrong,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        spacing: 16,
+        children: [
+          const CustomPaint(size: Size.square(20), painter: _CrossPainter()),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(refused.title, maxLines: 1, style: bold(17, color: paper)),
+                Text(
+                  refused.text,
+                  maxLines: 1,
+                  style: bodyStyle.copyWith(color: paper),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _enter() => move(() {
     final tried = game.current;
     switch (game.enter()) {
@@ -42,16 +80,31 @@ class _LadderPageState extends PuzzlePageState<LadderPage, LadderGame> {
         message = '';
         return JuiceEvent.wordFound;
       case LadderResult.notOneLetter:
-        message = 'Change exactly one letter.';
+        final changed = lettersChanged(tried, game.rungs.last);
+        message = '';
+        _refused = changed == 0
+            ? (
+                title: 'No letter changed',
+                text: 'Change one letter, then press Enter.',
+              )
+            : (
+                title: 'Too many letters changed',
+                text: 'You changed $changed. Change only one at a time.',
+              );
         return JuiceEvent.mistake;
       case LadderResult.unknownWord:
-        message = '“$tried” isn’t in our word list.';
+        message = '';
+        _refused = (
+          title: '“$tried” isn’t in our word list',
+          text: 'Try a different letter.',
+        );
         return JuiceEvent.mistake;
     }
   });
 
   void _back() => move(() {
     final typed = game.current != game.rungs.last;
+    _refused = null;
     if (game.back()) message = typed ? 'Row reset.' : 'Stepped back one rung.';
     return null;
   });
@@ -119,7 +172,7 @@ class _LadderPageState extends PuzzlePageState<LadderPage, LadderGame> {
         if (!solved) ...[
           Effect.shake(
             trigger: slips == 0 ? null : slips,
-            child: rung('Next', [
+            child: rung(_refused == null ? 'Next' : 'Not yet', [
               for (final (i, ch) in game.current.split('').indexed)
                 _currentLetter(look, i, ch),
             ]),
@@ -166,7 +219,12 @@ class _LadderPageState extends PuzzlePageState<LadderPage, LadderGame> {
           child: Text(
             ch,
             style: bold(26).copyWith(
-              decoration: changed ? TextDecoration.underline : null,
+              color: changed && _refused != null ? look.wrong : ink,
+              decoration: !changed
+                  ? null
+                  : _refused == null
+                  ? TextDecoration.underline
+                  : TextDecoration.lineThrough,
               decorationThickness: 2,
             ),
           ),
@@ -178,6 +236,7 @@ class _LadderPageState extends PuzzlePageState<LadderPage, LadderGame> {
   @override
   Widget buildControls(Look look) => LetterKeyboard(
     onLetter: (ch) => move(() {
+      _refused = null;
       game.type(ch);
       message = '';
       return JuiceEvent.letterPlaced;
@@ -189,6 +248,24 @@ class _LadderPageState extends PuzzlePageState<LadderPage, LadderGame> {
       _back,
     ),
   );
+}
+
+class _CrossPainter extends CustomPainter {
+  const _CrossPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final pen = Paint()
+      ..color = paper
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 4;
+    canvas
+      ..drawLine(Offset.zero, size.bottomRight(Offset.zero), pen)
+      ..drawLine(size.topRight(Offset.zero), size.bottomLeft(Offset.zero), pen);
+  }
+
+  @override
+  bool shouldRepaint(_CrossPainter old) => false;
 }
 
 class _BoxPainter extends CustomPainter {

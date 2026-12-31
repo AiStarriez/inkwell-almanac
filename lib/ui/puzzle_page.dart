@@ -55,6 +55,13 @@ abstract class PuzzlePageState<W extends PuzzlePage, G extends PuzzleGame>
   /// Replaced by the "Solved" panel once the puzzle is finished.
   Widget buildControls(Look look);
 
+  /// Room kept for [buildMessage], so the page never shifts when it changes.
+  double get messageHeight => 20;
+
+  Widget buildMessage(Look look) => Center(
+    child: Text(message, maxLines: 1, style: italic(14, color: ink)),
+  );
+
   PuzzleTitle get title;
   Widget? buildTrailing() => null;
 
@@ -128,19 +135,19 @@ abstract class PuzzlePageState<W extends PuzzlePage, G extends PuzzleGame>
           Semantics(
             liveRegion: true,
             child: SizedBox(
-              height: 20,
-              child: Center(
-                child: Effect.stamp(
-                  trigger: _solvedNow ? true : null,
-                  child: Text(
-                    solved ? solvedMessage : message,
-                    maxLines: 1,
-                    style: solved
-                        ? bold(14, color: look.accent)
-                        : italic(14, color: ink),
-                  ),
-                ),
-              ),
+              height: solved ? 20 : messageHeight,
+              child: solved
+                  ? Center(
+                      child: Effect.stamp(
+                        trigger: _solvedNow ? true : null,
+                        child: Text(
+                          solvedMessage,
+                          maxLines: 1,
+                          style: bold(14, color: look.accent),
+                        ),
+                      ),
+                    )
+                  : buildMessage(look),
             ),
           ),
           if (solved)
