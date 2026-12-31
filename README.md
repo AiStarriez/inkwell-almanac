@@ -82,7 +82,7 @@ pictures to `build/shots`.
 | `packages/puzzle_core/tool/draft.dart` | Prints candidate nonograms, ladders and word searches for a person to pick from. |
 | `packages/puzzle_core/tool/draft_crosswords.dart` | The same for crosswords, in seven grid shapes. |
 | `assets/puzzles/week.json` | The bundled days and puzzles. |
-| `assets/puzzles/words4.txt` | Words the word ladder accepts. |
+| `assets/puzzles/words4.txt` | The 3,851 words the word ladder accepts. |
 | `lib/model` | The daily page, attempts, and the look of each display mode. |
 | `lib/providers.dart` | App state, using Riverpod. |
 | `lib/services` | Sound, vibration and device-specific code. |
@@ -146,6 +146,13 @@ add sketches in `lib/ui/sketches.dart` and update that check.
 2. Add real full refresh through the Onyx SDK, and volume buttons for clues.
 3. Add larger grids with a paged view.
 4. Build the Rails backend: accounts, dailies, packs, purchases and sync.
+
+## Word list
+
+`words4.txt` holds the four-letter words of the ENABLE list, which its authors
+released into the public domain, plus JUNE. 53 offensive words were removed by
+hand. If you add or remove words, run `dart test` in `packages/puzzle_core`: a
+ladder's par may change.
 
 ## Fonts
 

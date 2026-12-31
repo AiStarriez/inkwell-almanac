@@ -40,6 +40,21 @@ void main() {
     expect(days.map((d) => d['sketch']).toSet(), hasLength(7));
   });
 
+  test('the ladder accepts everyday words but not offensive ones', () {
+    expect(
+        words,
+        containsAll([
+          'MASS', 'MESS', 'BOSS', 'TOSS', 'VEIN', 'RAID', 'BAIT', 'GIST',
+          'BASS', 'HISS', 'FUSS', 'VAIN', 'LASS', 'LOIN' //
+        ]));
+    expect(words, everyElement(matches(r'^[A-Z]{4}$')));
+    expect(words.toSet(), hasLength(words.length));
+    // Mild stand-ins for the words that were filtered out.
+    for (final w in ['CRAP', 'PISS', 'TURD']) {
+      expect(words, isNot(contains(w)));
+    }
+  });
+
   test('every day has a differently shaped crossword', () {
     final shapes = [
       for (final p in puzzles)

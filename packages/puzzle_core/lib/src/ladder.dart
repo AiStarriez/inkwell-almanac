@@ -38,7 +38,7 @@ List<String>? shortestLadder(Set<String> words, String start, String goal) {
   return null;
 }
 
-/// `data`: `{"start": "COLD", "goal": "WARM", "word_list": "common-4"}`.
+/// `data`: `{"start": "COLD", "goal": "WARM", "word_list": "enable-4"}`.
 class LadderPuzzle {
   LadderPuzzle({required this.start, required this.goal, required this.par}) {
     if (start.length != goal.length || start == goal) {
