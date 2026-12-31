@@ -15,7 +15,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   LicenseRegistry.addLicense(() async* {
-    for (final font in ['UnifrakturMaguntia', 'OldStandardTT']) {
+    for (final font in ['ManufacturingConsent', 'OldStandardTT']) {
       yield LicenseEntryWithLineBreaks([
         font,
       ], await rootBundle.loadString('assets/fonts/$font-OFL.txt'));

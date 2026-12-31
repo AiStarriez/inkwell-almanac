@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'model/look.dart';
 import 'providers.dart';
 import 'services/juice.dart';
-import 'ui/front_page.dart';
+import 'ui/splash_page.dart';
 
 /// Built on [WidgetsApp] rather than Material: there are no ripples, overlays
 /// or theme animations to switch off for e-ink.
@@ -72,7 +72,7 @@ class _InkwellAppState extends ConsumerState<InkwellApp>
           child: child!,
         ),
       ),
-      home: const FrontPage(),
+      home: const SplashPage(),
     );
   }
 }
@@ -85,6 +85,10 @@ class _ScreenObserver extends NavigatorObserver {
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
     if (previousRoute != null) onChange();
   }
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) =>
+      onChange();
 
   @override
   void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) =>

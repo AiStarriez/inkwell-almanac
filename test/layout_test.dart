@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inkwell_almanac/model/look.dart';
+import 'package:inkwell_almanac/ui/splash_page.dart';
 import 'package:puzzle_core/puzzle_core.dart';
 
 import 'harness.dart';
@@ -22,6 +23,11 @@ void main() {
       testWidgets('$name in ${mode.name} mode', (tester) async {
         final app = await TestApp.start(tester, size: size, mode: mode);
         Future<void> shot(String s) => app.shoot('${name}_${mode.name}_$s');
+        await app.launch(skipSplash: false);
+        await tester.pump(const Duration(milliseconds: 2400));
+        await shot('splash');
+        await tester.tap(find.byType(SplashPage));
+        await tester.pumpAndSettle();
         await shot('front');
         await app.tap('Settings');
         await shot('settings');

@@ -150,7 +150,7 @@ class _Entry extends ConsumerWidget {
       GameType.crossword => (
         'Words',
         'The Mini Crossword',
-        'Six gentle clues on a 5×5 grid.',
+        '${_clueCount(data)} gentle clues on a 5×5 grid.',
         minutes,
       ),
       GameType.nonogram => (
@@ -221,6 +221,13 @@ class _Entry extends ConsumerWidget {
       ),
     );
   }
+}
+
+String _clueCount(Map<String, dynamic> data) {
+  final clues = data['clues'] as Map;
+  final n = (clues['across'] as Map).length + (clues['down'] as Map).length;
+  const words = ['Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  return n >= 5 && n <= 10 ? words[n - 5] : '$n';
 }
 
 class _TickPainter extends CustomPainter {
