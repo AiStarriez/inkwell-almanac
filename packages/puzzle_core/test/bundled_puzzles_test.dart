@@ -40,6 +40,15 @@ void main() {
     expect(days.map((d) => d['sketch']).toSet(), hasLength(7));
   });
 
+  test('every day has a differently shaped crossword', () {
+    final shapes = [
+      for (final p in puzzles)
+        if (p.gameType == GameType.crossword)
+          (p.data['grid'] as List).join('/').replaceAll(RegExp('[A-Z]'), '.')
+    ];
+    expect(shapes.toSet(), hasLength(shapes.length));
+  });
+
   for (final p in puzzles) {
     test('${p.id} is fair', () {
       expect(p.status, 'published');
@@ -48,12 +57,16 @@ void main() {
         case GameType.crossword:
           final c = CrosswordPuzzle.fromData(p.data);
           expect((c.rows, c.cols), (p.gridRows, p.gridCols));
-          expect(c.entries, hasLength(6));
-          expect(c.entries.map((e) => e.answer).toSet(), hasLength(6));
+          expect(c.entries.map((e) => e.answer).toSet(),
+              hasLength(c.entries.length));
+          for (final cell in c.openCells) {
+            expect(c.entries.any((e) => e.cells.contains(cell)), isTrue,
+                reason: '$cell is in no word');
+          }
           final clues = p.data['clues'] as Map;
           expect(
               (clues['across'] as Map).length + (clues['down'] as Map).length,
-              6);
+              c.entries.length);
           for (final e in c.entries) {
             expect(e.clue.toUpperCase(), isNot(contains(e.answer)));
           }
