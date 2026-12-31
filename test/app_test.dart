@@ -128,6 +128,19 @@ void main() {
     expect(find.text('Next'), findsOneWidget);
   });
 
+  testWidgets('the word ladder accepts MIST, MISS, MASS', (tester) async {
+    // Day 7 of the week is MIST to RAIN.
+    final app = await TestApp.start(tester, now: DateTime(2026, 12, 3, 9));
+    await app.tap(RegExp('^The Word Ladder'));
+    for (final (at, letter) in const [(4, 'S'), (2, 'A')]) {
+      await app.tap(RegExp('^Letter $at,'));
+      await app.tap(letter);
+      await app.tap('Enter word');
+      expect(find.text('Not yet'), findsNothing);
+    }
+    expect(find.text('2 / 5'), findsOneWidget);
+  });
+
   testWidgets('one unreadable record does not stop the app', (tester) async {
     final app = await TestApp.start(
       tester,
